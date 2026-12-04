@@ -2,7 +2,6 @@ package org.openjfx.servidor;
 
 import org.openjfx.interfaces.*;
 
-import java.nio.file.Path;
 import java.rmi.Remote;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;

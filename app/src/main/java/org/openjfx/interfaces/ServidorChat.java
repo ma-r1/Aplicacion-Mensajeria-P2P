@@ -25,6 +25,6 @@ public interface ServidorChat extends Remote {
 
   String[] obtenerSolicitudes(String usuario, String contrasena) throws RemoteException, CredencialesIncorrectasException;
 
-  void cambiarContrasena(String usuario, String contrasena, String nueva) throws RemoteException, CredencialesIncorrectasException;
+  void cambiarContrasena(String usuario, String contrasena, String nueva) throws RemoteException, CredencialesIncorrectasException, ContrasenaInvalidaException;
 
 }

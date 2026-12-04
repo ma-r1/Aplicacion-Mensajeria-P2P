@@ -3,13 +3,18 @@ package org.openjfx;
  
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 import org.openjfx.cliente.ClienteChatImpl;
@@ -17,7 +22,6 @@ import org.openjfx.cliente.ListenerCliente;
 import org.openjfx.interfaces.*;
 
 import java.rmi.RemoteException;
-import java.text.ChoiceFormat;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -80,6 +84,7 @@ public class FXMLController implements ListenerCliente {
     dialogo.setHeaderText("Elige a quién enviar la solicitud de amistad");
     dialogo.showAndWait().ifPresent(elegido -> enSegundoPlano(() -> cliente.enviarSolicitud(elegido)));
   }
+
   @FXML
   private void enviar() {
     String texto = campoMensaje.getText().trim();
@@ -99,6 +104,39 @@ public class FXMLController implements ListenerCliente {
     }
     campoAmigo.clear();
     enSegundoPlano(() -> cliente.enviarSolicitud(destinatario));
+  }
+
+  @FXML 
+  private void cambiarContrasena() {
+    if (cliente == null) return;
+    PasswordField actual = new PasswordField();
+    PasswordField nueva = new PasswordField();
+    PasswordField repetir = new PasswordField();
+
+    GridPane rejilla = new GridPane();
+    rejilla.setHgap(10);
+    rejilla.setVgap(10);
+    rejilla.setPadding(new Insets(10));
+    rejilla.add(new Label("Contraseña actual:"), 0, 0);
+    rejilla.add(actual, 1, 0);
+    rejilla.add(new Label("Contraseña nueva:"), 0, 1);
+    rejilla.add(nueva, 1, 1);
+    rejilla.add(new Label("Repite la nueva:"), 0, 2);
+    rejilla.add(repetir, 1, 2);
+
+    Dialog<ButtonType> dialogo = new Dialog<>();
+    dialogo.setTitle("Cambiar contraseña");
+    dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+    dialogo.getDialogPane().setContent(rejilla);
+
+    dialogo.showAndWait().ifPresent(boton -> {
+      if (boton != ButtonType.OK) return;
+      if (!nueva.getText().equals(repetir.getText())) {
+        aviso("Repite la contraseña");
+        return;
+      }
+      enSegundoPlano(() -> cliente.cambiarContrasena(actual.getText(), nueva.getText()));
+    });
   }
 
   private static void enSegundoPlano(Runnable tarea) {

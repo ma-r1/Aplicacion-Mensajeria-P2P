@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import org.openjfx.interfaces.ContrasenaInvalidaException;
 import org.openjfx.interfaces.NombreEnUsoException;
 import org.openjfx.interfaces.SolicitudInvalidaException;
 
@@ -47,8 +48,10 @@ public class ControladorBD {
     return columnas != null && columnas[1].equals(contrasena);
   }
 
-  public synchronized void cambiarContrasena(String nombre, String contrasena) throws IOException {
-    validar(nombre, contrasena);
+  public synchronized void cambiarContrasena(String nombre, String contrasena) throws IOException, ContrasenaInvalidaException {
+    if (contrasena == null || contrasena.isBlank() || tieneCaracteresProhibidos(contrasena)) {
+      throw new ContrasenaInvalidaException();
+    }
     reescribircolumnas(Map.of(nombre, Map.of(1, contrasena)));
   }
 

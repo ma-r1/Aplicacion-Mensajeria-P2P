@@ -23,6 +23,7 @@
         </ScrollPane>
         <TextField fx:id="campoAmigo" onAction="#buscarAmigo" promptText="Buscar (mínimo de 3 letras)"/>
         <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#buscarAmigo" text="Buscar amigo"/>
+        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#cambiarContrasena" text="Cambiar contraseña"/>
       </children>
     </VBox>
   </left>

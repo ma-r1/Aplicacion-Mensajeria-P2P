@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 
 public class ClienteChatImpl extends UnicastRemoteObject implements ClienteChat{
   private final String nombre;
-  private final String contrasena;
+  private volatile String contrasena;
   private final ServidorChat servidor;
   private final ListenerCliente listener;
 
@@ -108,6 +108,16 @@ public class ClienteChatImpl extends UnicastRemoteObject implements ClienteChat{
       servidor.rechazarSolicitud(nombre, contrasena, emisor);
     } catch (RemoteException | SolicitudInvalidaException | CredencialesIncorrectasException e){
       listener.aviso("No se pudo rechazar la solicitud de " + emisor + ": " + e.getMessage());
+    }
+  }
+
+  public void cambiarContrasena(String actual, String nueva) {
+    try {
+      servidor.cambiarContrasena(nombre, actual, nueva);
+      contrasena = nueva;
+      listener.aviso("Contraseña cambiada");
+    } catch (RemoteException | CredencialesIncorrectasException | ContrasenaInvalidaException e){
+      listener.aviso("No se pudo cambiar la contraseña: " + e.getMessage());
     }
   }
 

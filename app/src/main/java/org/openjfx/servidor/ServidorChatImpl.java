@@ -147,7 +147,7 @@ public class ServidorChatImpl extends UnicastRemoteObject implements ServidorCha
   }
 
   @Override 
-  public void cambiarContrasena(String usuario, String contrasena, String nueva) throws RemoteException, CredencialesIncorrectasException {
+  public void cambiarContrasena(String usuario, String contrasena, String nueva) throws RemoteException, CredencialesIncorrectasException, ContrasenaInvalidaException {
     try {
       if (!controladorBD.comprobarLogin(usuario, contrasena)) {
         throw new CredencialesIncorrectasException();

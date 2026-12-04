@@ -3,10 +3,8 @@ package org.openjfx;
 import java.rmi.registry.LocateRegistry;
 import java.util.List;
 import java.util.Optional;
-import java.util.Scanner;
 
 import org.openjfx.interfaces.ServidorChat;
-import org.openjfx.servidor.Servidor;
 
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -20,7 +18,6 @@ import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.stage.Stage;
